@@ -21,4 +21,11 @@ assert.equal(ageBand('Paseo a caballo'), '2-12');
 assert.equal(ageBand('Party Boat'), '');
 assert.equal(ageBand('Buggy'), '');
 assert.equal(ageBand('Saona', '3-10'), '3-10');
+// Regla 22-dic (Carlos): extra pagado aparte (p. ej. transporte) aparece en el ticket y suma al total.
+for (const lang of ['es', 'en', 'fr', 'de', 'it', 'pt']) {
+  assert.match(api, new RegExp(`${lang}: \\{ extraDef: ["'][^"']+["']`), `falta etiqueta de extra en ${lang}`);
+}
+assert.match(api, /num\(p\.get\("extra"\)\)/, 'el ticket no lee el param extra');
+assert.match(api, /p\.get\("extra_label"\)/, 'el ticket no lee extra_label');
+assert.match(api, /total = total \+ extra/, 'el extra no se suma al total');
 console.log('ticket-reglas OK');
